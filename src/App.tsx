@@ -184,7 +184,7 @@ function GameModal({ isOpen, onClose, gameTitle, gameUrl, aspectRatio }: GameMod
   const isPortrait = aspectRatio === '9:16';
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md">
+    <div className="game-modal-overlay fixed inset-0 z-[70] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md">
       <button
         type="button"
         aria-label="Kapat"
@@ -192,11 +192,11 @@ function GameModal({ isOpen, onClose, gameTitle, gameUrl, aspectRatio }: GameMod
         className="absolute inset-0 cursor-default"
       />
       <div
-        className={`relative z-[71] w-full overflow-hidden rounded-2xl border border-white/15 bg-[#0a0a0a] shadow-2xl ${
+        className={`game-modal-panel relative z-[71] w-full overflow-hidden rounded-2xl border border-white/15 bg-[#0a0a0a] shadow-2xl ${
           isPortrait ? 'max-w-[430px]' : 'max-w-5xl'
         }`}
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+        <div className="game-modal-header flex items-center justify-between border-b border-white/10 px-4 py-3">
           <div className="flex items-center gap-2">
             <Gamepad2 className="h-4 w-4 text-[var(--accent-green)]" />
             <h3 className="text-sm font-medium text-white">{gameTitle}</h3>
@@ -204,14 +204,15 @@ function GameModal({ isOpen, onClose, gameTitle, gameUrl, aspectRatio }: GameMod
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-white/10 p-2 text-white/70 transition hover:bg-white/5 hover:text-white"
+            aria-label="Oyunu kapat"
+            className="mobile-touch-target rounded-lg border border-white/10 p-2 text-white/70 transition hover:bg-white/5 hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {isPortrait ? (
-          <div className="flex h-[85vh] max-h-[860px] items-center justify-center bg-black p-2">
+          <div className="game-modal-body game-modal-body--portrait flex h-[85vh] max-h-[860px] items-center justify-center bg-black p-2">
             <iframe
               src={gameUrl}
               title={gameTitle}
@@ -221,13 +222,14 @@ function GameModal({ isOpen, onClose, gameTitle, gameUrl, aspectRatio }: GameMod
             />
           </div>
         ) : (
-          <div className="relative bg-black" style={{ paddingBottom: '62.5%' }}>
+          <div className="game-modal-body game-modal-body--landscape relative bg-black" style={{ paddingBottom: '62.5%' }}>
             <iframe
               src={gameUrl}
               title={gameTitle}
               className="absolute inset-0 h-full w-full border-0"
               allow="fullscreen"
             />
+            <p className="mobile-landscape-hint">Daha büyük oynamak için telefonu yatay çevirin.</p>
           </div>
         )}
       </div>
@@ -254,7 +256,7 @@ function App() {
           <button
             type="button"
             onClick={() => setPage('home')}
-            className="inline-flex items-center text-sm font-medium tracking-[0.08em] text-[var(--accent-green)] transition hover:text-[var(--accent-green-hover)]"
+            className="mobile-touch-target inline-flex items-center text-sm font-medium tracking-[0.08em] text-[var(--accent-green)] transition hover:text-[var(--accent-green-hover)]"
             aria-label="Ana sayfa"
           >
             <span className="font-mono">{'> levelup'}</span>
@@ -265,7 +267,7 @@ function App() {
               href="https://github.com/aykuttakkus"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 transition hover:text-white"
+              className="mobile-touch-target inline-flex items-center gap-2 transition hover:text-white"
               aria-label="GitHub"
             >
               <Github className="h-4 w-4" />
@@ -275,7 +277,7 @@ function App() {
               href="https://www.linkedin.com/in/aykuttakkus"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 transition hover:text-white"
+              className="mobile-touch-target inline-flex items-center gap-2 transition hover:text-white"
               aria-label="LinkedIn"
             >
               <Linkedin className="h-4 w-4" />
@@ -309,14 +311,14 @@ function App() {
                   <button
                     type="button"
                     onClick={() => setPage('projects')}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-medium text-white transition duration-200 hover:-translate-y-0.5 hover:bg-white/8"
+                    className="mobile-touch-target inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-medium text-white transition duration-200 hover:-translate-y-0.5 hover:bg-white/8"
                   >
                     Projeler
                   </button>
                   <button
                     type="button"
                     onClick={() => setPage('games')}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-medium text-white transition duration-200 hover:-translate-y-0.5 hover:bg-white/8"
+                    className="mobile-touch-target inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-medium text-white transition duration-200 hover:-translate-y-0.5 hover:bg-white/8"
                   >
                     Oyunlar
                   </button>
@@ -333,7 +335,7 @@ function App() {
                 <button
                   type="button"
                   onClick={() => setPage('home')}
-                  className="inline-flex items-center text-sm text-[var(--accent-green)] transition hover:-translate-y-0.5 hover:text-[var(--accent-green-hover)] lg:text-base 2xl:text-[1.0625rem]"
+                  className="mobile-touch-target inline-flex items-center text-sm text-[var(--accent-green)] transition hover:-translate-y-0.5 hover:text-[var(--accent-green-hover)] lg:text-base 2xl:text-[1.0625rem]"
                   aria-label="Ana sayfaya dön"
                 >
                   <span className="font-mono">{'< cd ..'}</span>
@@ -409,7 +411,7 @@ function App() {
                 <button
                   type="button"
                   onClick={() => setPage('home')}
-                  className="inline-flex items-center text-sm text-[var(--accent-green)] transition hover:-translate-y-0.5 hover:text-[var(--accent-green-hover)] lg:text-base 2xl:text-[1.0625rem]"
+                  className="mobile-touch-target inline-flex items-center text-sm text-[var(--accent-green)] transition hover:-translate-y-0.5 hover:text-[var(--accent-green-hover)] lg:text-base 2xl:text-[1.0625rem]"
                   aria-label="Ana sayfaya dön"
                 >
                   <span className="font-mono">{'< cd ..'}</span>
@@ -466,7 +468,7 @@ function App() {
                         </div>
                       )}
                       {isPlayable && (
-                        <div className="absolute inset-0 flex items-center justify-center opacity-0 transition group-hover:opacity-100">
+                        <div className="mobile-play-indicator absolute inset-0 flex items-center justify-center opacity-0 transition group-hover:opacity-100">
                           <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-black/50 backdrop-blur-sm lg:h-16 lg:w-16 2xl:h-[4.25rem] 2xl:w-[4.25rem]">
                             <Play className="ml-0.5 h-6 w-6 text-white lg:h-7 lg:w-7 2xl:h-8 2xl:w-8" fill="white" />
                           </div>
@@ -518,7 +520,7 @@ function App() {
               href="https://mail.google.com/mail/?view=cm&fs=1&to=aykutk.akkus@gmail.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 text-white/70 transition hover:text-white"
+              className="mobile-touch-target mobile-contact-link flex items-center gap-3 text-white/70 transition hover:text-white"
             >
               <Mail className="h-4 w-4 shrink-0" />
               <span>aykutk.akkus@gmail.com</span>

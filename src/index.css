@@ -46,3 +46,92 @@ body {
 .terminal-cursor {
   animation: terminalBlink 1s steps(1, end) infinite;
 }
+
+.mobile-landscape-hint {
+  display: none;
+}
+
+@media (max-width: 639px), (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  html {
+    scrollbar-gutter: auto;
+  }
+
+  body {
+    min-width: 0;
+  }
+
+  .mobile-touch-target {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .mobile-contact-link {
+    justify-content: flex-start;
+  }
+
+  .mobile-play-indicator {
+    opacity: 1;
+  }
+
+  .game-modal-overlay {
+    padding: 0;
+  }
+
+  .game-modal-panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .game-modal-header {
+    min-height: calc(56px + env(safe-area-inset-top));
+    flex: none;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .game-modal-body {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    padding: 8px;
+  }
+
+  .game-modal-body--portrait iframe {
+    width: min(100%, calc((100dvh - 72px) * 0.5625));
+    height: auto;
+    max-height: 100%;
+  }
+
+  .game-modal-body--landscape {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 8px !important;
+  }
+
+  .game-modal-body--landscape iframe {
+    position: static;
+    width: min(100%, calc((100dvh - 72px) * 1.6));
+    height: auto;
+    max-height: 100%;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 639px) and (orientation: portrait) {
+  .mobile-landscape-hint {
+    display: block;
+    position: absolute;
+    right: 16px;
+    bottom: max(24px, env(safe-area-inset-bottom));
+    left: 16px;
+    color: rgb(255 255 255 / 0.7);
+    font-size: 13px;
+    text-align: center;
+  }
+}
